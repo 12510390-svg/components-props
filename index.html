@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Data Mahasiswa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #eef1f7;
+      --card: #ffffff;
+      --ink: #14213d;
+      --muted: #5d6b8a;
+      --line: #dfe4ef;
+      --band: #1f3a8a;
+      --accent: #f2b705;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 40px 20px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.6rem; font-weight: 800; text-align: center; }
+    .subtitle { margin: 0 0 32px; text-align: center; color: var(--muted); }
+    .list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 380px));
+      gap: 24px;
+      justify-content: center;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .card-head {
+      background: var(--band);
+      color: #fff;
+      padding: 16px 20px;
+      border-bottom: 4px solid var(--accent);
+    }
+    .card-head h2 { margin: 0; font-size: 1.15rem; font-weight: 700; }
+    .card-body { padding: 8px 20px 16px; margin: 0; }
+    .row {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .row:last-child { border-bottom: 0; }
+    .row dt { color: var(--muted); font-size: .9rem; }
+    .row dd { margin: 0; font-weight: 500; }
+  </style>
+</head>
+<body>
+  <h1>Data Mahasiswa</h1>
+  <p class="subtitle">Ditampilkan dengan Component &amp; Props</p>
+  <div id="root"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.development.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.development.min.js"></script>
+  <script>
+const h = React.createElement;
+
+// Satu baris data. Props: label, value
+function InfoRow({ label, value }) {
+  return h("div", { className: "row" },
+    h("dt", null, label),
+    h("dd", null, value)
+  );
+}
+
+// Kartu mahasiswa. Props: nama, nim, fakultas, prodi, semester
+function StudentCard({ nama, nim, fakultas, prodi, semester }) {
+  return h("article", { className: "card" },
+    h("header", { className: "card-head" }, h("h2", null, nama)),
+    h("dl", { className: "card-body" },
+      h(InfoRow, { label: "Nama", value: nama }),
+      h(InfoRow, { label: "NIM", value: nim }),
+      h(InfoRow, { label: "Fakultas", value: fakultas }),
+      h(InfoRow, { label: "Program Studi", value: prodi }),
+      h(InfoRow, { label: "Semester", value: semester })
+    )
+  );
+}
+
+// Data mahasiswa
+const student = {
+  nama: "Poluakan, Velovexia Miracle Avalokita",
+  nim: "12510390",
+  fakultas: "Fakultas Ilmu Komputer",
+  prodi: "Informatika",
+  semester: 3,
+};
+
+// Kirim data sebagai props
+ReactDOM.createRoot(document.getElementById("root")).render(
+  h(StudentCard, student)
+);
+
+</script>
+</body>
+</html>
